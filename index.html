@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master Design in 30 Days – Online Course</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #4F46E5;
+    --primary-dark: #3730A3;
+    --primary-light: #EEF2FF;
+    --accent: #F59E0B;
+    --accent-dark: #D97706;
+    --success: #10B981;
+    --text: #111827;
+    --text-muted: #6B7280;
+    --text-light: #9CA3AF;
+    --border: #E5E7EB;
+    --bg: #FFFFFF;
+    --bg-soft: #F9FAFB;
+    --bg-dark: #111827;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 48px rgba(0,0,0,0.14);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--primary); }
+
+  .nav-cta {
+    background: var(--primary);
+    color: #fff !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.875rem !important;
+    transition: background 0.2s, transform 0.1s !important;
+  }
+
+  .nav-cta:hover { background: var(--primary-dark) !important; color: #fff !important; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    padding: 6rem 2rem 5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FEF3C7;
+    color: #92400E;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-badge span { font-size: 14px; }
+
+  .hero h1 {
+    font-size: clamp(2rem, 4vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--primary);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 0.875rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary);
+    color: #fff;
+    padding: 0.875rem 1.75rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(79,70,229,0.35);
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(79,70,229,0.4);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--primary);
+    padding: 0.875rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 1.5px solid var(--border);
+    transition: border-color 0.2s, background 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .hero-trust-avatars {
+    display: flex;
+  }
+
+  .hero-trust-avatars span {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #fff;
+    margin-left: -6px;
+  }
+
+  .hero-trust-avatars span:first-child { margin-left: 0; }
+
+  .stars { color: var(--accent); letter-spacing: 1px; font-size: 0.85rem; }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-card-main {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 1.5rem;
+    width: 340px;
+    border: 1px solid var(--border);
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .avatar-lg {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .hero-card-header div p { font-size: 0.85rem; }
+  .hero-card-header div p:first-child { font-weight: 600; }
+  .hero-card-header div p:last-child { color: var(--text-muted); font-size: 0.78rem; }
+
+  .progress-block { margin-bottom: 1rem; }
+  .progress-block p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .progress-track { background: #E5E7EB; border-radius: 100px; height: 6px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 100px; background: var(--primary); }
+
+  .module-list { display: flex; flex-direction: column; gap: 6px; }
+
+  .module-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    background: var(--bg-soft);
+  }
+
+  .module-item.done { background: #ECFDF5; }
+  .module-item.active { background: var(--primary-light); font-weight: 600; color: var(--primary); }
+
+  .check-icon { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 10px; }
+  .check-done { background: var(--success); color: #fff; }
+  .check-active { background: var(--primary); color: #fff; }
+  .check-pending { background: var(--border); color: var(--text-light); }
+
+  .floating-badge {
+    position: absolute;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 0.6rem 0.875rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 3;
+  }
+
+  .badge-guarantee {
+    top: -16px;
+    right: -24px;
+    color: var(--success);
+  }
+
+  .badge-students {
+    bottom: 20px;
+    left: -32px;
+    color: var(--text);
+  }
+
+  /* SECTION COMMON */
+  section { padding: 5rem 2rem; }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 1rem;
+    line-height: 1.25;
+  }
+
+  .section-sub {
+    text-align: center;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 540px;
+    margin: 0 auto 3.5rem;
+  }
+
+  /* VALUE PROPS */
+  .value-section { background: var(--bg-soft); }
+
+  .value-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .value-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .value-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+  .value-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+  }
+
+  .value-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .value-card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* COURSE INCLUDES */
+  .includes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 3.5rem;
+  }
+
+  .include-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 1rem 1.25rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .include-item .icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    width: 32px;
+    text-align: center;
+  }
+
+  .include-item div p:first-child { font-weight: 600; font-size: 0.9rem; }
+  .include-item div p:last-child { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* TESTIMONIALS */
+  .testimonials-section { background: var(--bg-dark); color: #fff; }
+  .testimonials-section .section-title { color: #fff; }
+  .testimonials-section .section-sub { color: #9CA3AF; }
+
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 3.5rem;
+  }
+
+  .stat-item {
+    background: rgba(255,255,255,0.05);
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .stat-item .num { font-size: 2rem; font-weight: 800; color: var(--accent); letter-spacing: -1px; }
+  .stat-item p { font-size: 0.82rem; color: #9CA3AF; margin-top: 4px; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .review-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+  }
+
+  .review-card .stars { font-size: 0.875rem; margin-bottom: 0.75rem; }
+
+  .review-card p.quote { font-size: 0.95rem; line-height: 1.65; color: #E5E7EB; margin-bottom: 1rem; font-style: italic; }
+
+  .reviewer { display: flex; align-items: center; gap: 10px; }
+  .reviewer-avatar { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 0.8rem; }
+  .reviewer div p:first-child { font-weight: 600; font-size: 0.875rem; color: #fff; }
+  .reviewer div p:last-child { font-size: 0.78rem; color: #9CA3AF; }
+
+  /* CURRICULUM */
+  .curriculum-section { background: var(--bg-soft); }
+
+  .modules-list { display: flex; flex-direction: column; gap: 1px; max-width: 720px; margin: 0 auto; }
+
+  .module-row {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+  }
+
+  .module-row:hover { box-shadow: var(--shadow); }
+
+  .module-row-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    user-select: none;
+  }
+
+  .module-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .module-row-header h3 { flex: 1; font-size: 0.95rem; font-weight: 600; }
+  .module-row-header .meta { font-size: 0.78rem; color: var(--text-muted); }
+  .module-row-header .chevron { font-size: 0.75rem; color: var(--text-light); transition: transform 0.2s; }
+  .module-row.open .chevron { transform: rotate(180deg); }
+
+  .module-row-body {
+    display: none;
+    padding: 0 1.25rem 1.25rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+
+  .module-row.open .module-row-body { display: block; }
+
+  .curriculum-cta { text-align: center; margin-top: 2.5rem; }
+
+  /* PRICING */
+  .pricing-section { background: #fff; }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    margin-top: 3.5rem;
+  }
+
+  .price-card {
+    background: var(--bg-soft);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem 1.75rem;
+    position: relative;
+  }
+
+  .price-card.featured {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    transform: scale(1.02);
+    box-shadow: 0 16px 48px rgba(79,70,229,0.35);
+  }
+
+  .price-card.featured .price-desc,
+  .price-card.featured .feature-item,
+  .price-card.featured .original-price { color: rgba(255,255,255,0.75); }
+
+  .price-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .price-card.featured .price-label { color: rgba(255,255,255,0.7); }
+
+  .recommended-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .price-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .price-desc { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.25rem; }
+
+  .price-amount { font-size: 2.5rem; font-weight: 800; letter-spacing: -1.5px; line-height: 1; margin-bottom: 0.25rem; }
+  .original-price { font-size: 0.85rem; text-decoration: line-through; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+  .feature-list { list-style: none; margin: 1.25rem 0 1.75rem; display: flex; flex-direction: column; gap: 8px; }
+  .feature-item { font-size: 0.875rem; display: flex; align-items: center; gap: 8px; color: var(--text-muted); }
+  .feature-item::before { content: '✓'; font-weight: 700; color: var(--success); flex-shrink: 0; }
+  .price-card.featured .feature-item::before { color: #A5F3C4; }
+
+  .btn-price-primary {
+    display: block;
+    text-align: center;
+    background: var(--accent);
+    color: #fff;
+    padding: 0.875rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-price-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+  .btn-price-secondary {
+    display: block;
+    text-align: center;
+    background: transparent;
+    color: var(--primary);
+    padding: 0.875rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    width: 100%;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .btn-price-secondary:hover { background: var(--primary-light); border-color: var(--primary); }
+
+  .guarantee-box {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 640px;
+    margin: 2.5rem auto 0;
+    text-align: left;
+  }
+
+  .guarantee-box .icon { font-size: 1.75rem; flex-shrink: 0; }
+  .guarantee-box p:first-child { font-weight: 700; font-size: 0.9rem; color: #065F46; }
+  .guarantee-box p:last-child { font-size: 0.825rem; color: #047857; }
+
+  .bonus-box {
+    background: #FFFBEB;
+    border: 1px solid #FCD34D;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-top: 1.25rem;
+    font-size: 0.85rem;
+  }
+
+  .bonus-box p.title { font-weight: 700; font-size: 0.875rem; color: #92400E; margin-bottom: 0.75rem; }
+  .bonus-item { display: flex; align-items: flex-start; gap: 6px; color: #78350F; margin-bottom: 4px; }
+  .bonus-item::before { content: '🎁'; font-size: 12px; }
+
+  /* FAQ */
+  .faq-section { background: var(--bg-soft); }
+  .faq-list { max-width: 720px; margin: 0 auto; }
+
+  .faq-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+
+  .faq-question {
+    padding: 1.1rem 1.25rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    transition: background 0.15s;
+  }
+
+  .faq-question:hover { background: var(--bg-soft); }
+  .faq-question .arrow { font-size: 0.75rem; color: var(--text-light); transition: transform 0.2s; }
+  .faq-item.open .faq-question .arrow { transform: rotate(180deg); }
+
+  .faq-answer {
+    display: none;
+    padding: 0 1.25rem 1.1rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    border-top: 1px solid var(--border);
+    padding-top: 0.875rem;
+  }
+
+  .faq-item.open .faq-answer { display: block; }
+
+  /* FINAL CTA */
+  .final-cta {
+    background: linear-gradient(135deg, var(--primary) 0%, #6D28D9 100%);
+    color: #fff;
+    text-align: center;
+    padding: 6rem 2rem;
+  }
+
+  .final-cta h2 { font-size: clamp(1.75rem, 3.5vw, 2.75rem); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 0.75rem; }
+  .final-cta p { font-size: 1.05rem; color: rgba(255,255,255,0.8); margin-bottom: 2.5rem; }
+
+  .final-cta .btn-primary {
+    background: var(--accent);
+    box-shadow: 0 8px 32px rgba(245,158,11,0.4);
+    font-size: 1.05rem;
+    padding: 1rem 2rem;
+  }
+
+  .final-cta .btn-primary:hover {
+    background: var(--accent-dark);
+    transform: translateY(-3px);
+  }
+
+  .final-cta-trust { margin-top: 1.5rem; font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg-dark);
+    color: #9CA3AF;
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.82rem;
+  }
+
+  footer a { color: #9CA3AF; text-decoration: none; }
+  footer a:hover { color: #fff; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .price-card.featured { transform: scale(1); }
+    .stats-bar { grid-template-columns: 1fr; }
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+  }
+
+  @media (max-width: 700px) {
+    .hero { grid-template-columns: 1fr; text-align: center; gap: 2.5rem; padding: 4rem 1.5rem; }
+    .hero-ctas { justify-content: center; }
+    .hero-trust { justify-content: center; }
+    .hero-visual { display: none; }
+    section { padding: 3.5rem 1.5rem; }
+    .final-cta { padding: 4rem 1.5rem; }
+  }
+
+  /* TIMER */
+  .countdown-bar {
+    background: var(--accent);
+    color: #fff;
+    text-align: center;
+    padding: 0.6rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  #countdown { font-weight: 700; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="countdown-bar">
+  ⚡ Limited time offer ends in: <span id="countdown">23:47:12</span> — Lock in your $100 discount now
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SkillUp Academy</div>
+  <ul class="nav-links">
+    <li><a href="#curriculum">Curriculum</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#pricing" class="nav-cta">Enroll Now</a></li>
+  </ul>
+</nav>
+
+<!-- ========================== HERO ========================== -->
+<section style="padding: 0; background: linear-gradient(180deg, #F5F3FF 0%, #fff 100%);">
+  <div class="hero">
+    <!-- LEFT -->
+    <div>
+      <div class="hero-badge">
+        <span>🔥</span> Over 12,450 students enrolled
+      </div>
+      <h1>Master <em>Design & Tech</em> in 30 Days — Even If You're Starting From Zero</h1>
+      <p class="hero-sub">Join 12,450+ students who transformed their careers with practical, step-by-step video lessons, real projects, and lifetime access.</p>
+      <div class="hero-ctas">
+        <a href="#pricing" class="btn-primary">🎓 Enroll Now – Only $149 <span style="opacity:0.8;font-weight:400;">(Save $100)</span></a>
+        <a href="#curriculum" class="btn-secondary">▶ Watch Free Preview Lesson →</a>
+      </div>
+      <div class="hero-trust">
+        <div class="hero-trust-avatars">
+          <span style="background:#6366F1;">SK</span>
+          <span style="background:#10B981;">MC</span>
+          <span style="background:#F59E0B;">JR</span>
+          <span style="background:#EF4444;">AL</span>
+          <span style="background:#8B5CF6;">+</span>
+        </div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <span>4.9/5 from 2,847 reviews</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT VISUAL -->
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <div class="hero-card-header">
+          <div class="avatar-lg">SK</div>
+          <div>
+            <p>Sarah K. — Graphic Design</p>
+            <p>Module 4 of 6 · 67% Complete</p>
+          </div>
+        </div>
+
+        <div class="progress-block">
+          <p><span>Course Progress</span><span style="color: var(--primary); font-weight: 700;">67%</span></p>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 67%;"></div>
+          </div>
+        </div>
+
+        <div class="module-list">
+          <div class="module-item done">
+            <div class="check-icon check-done">✓</div>
+            <span>Foundations &amp; Mindset</span>
+          </div>
+          <div class="module-item done">
+            <div class="check-icon check-done">✓</div>
+            <span>Core Skills &amp; Tools</span>
+          </div>
+          <div class="module-item done">
+            <div class="check-icon check-done">✓</div>
+            <span>Advanced Techniques</span>
+          </div>
+          <div class="module-item active">
+            <div class="check-icon check-active">▶</div>
+            <span>Real-World Projects</span>
+          </div>
+          <div class="module-item">
+            <div class="check-icon check-pending">5</div>
+            <span>Portfolio &amp; Branding</span>
+          </div>
+          <div class="module-item">
+            <div class="check-icon check-pending">6</div>
+            <span>Getting Clients</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="floating-badge badge-guarantee">
+        🛡️ 30-Day Money Back Guarantee
+      </div>
+      <div class="floating-badge badge-students">
+        👥 12,450+ students enrolled
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================== VALUE PROPS ========================== -->
+<section class="value-section" id="value">
+  <div class="container">
+    <div class="section-label">Why students choose us</div>
+    <h2 class="section-title">Everything You Need to Succeed in One Place</h2>
+    <p class="section-sub">No fluff, no filler. Just the skills, projects, and community you need to level up fast.</p>
+
+    <div class="value-grid">
+      <div class="value-card">
+        <div class="value-icon">🏆</div>
+        <h3>Learn from Real Practitioners</h3>
+        <p>Instructors are working professionals — not just academics. You get real-world insights and current best practices.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">💼</div>
+        <h3>Build a Portfolio That Gets You Hired</h3>
+        <p>Every module ends with a real project. Graduate with 12 portfolio pieces you can show to clients and employers.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">♾️</div>
+        <h3>Lifetime Access + All Future Updates</h3>
+        <p>Pay once. Get everything forever. As the industry evolves, so does the course — at no extra cost to you.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🌐</div>
+        <h3>Private Student Community</h3>
+        <p>Get feedback, find collaborators, and network with 12,000+ like-minded learners in our exclusive community.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🎓</div>
+        <h3>Employer-Recognized Certificate</h3>
+        <p>Complete the course and earn a verified certificate. Recognized by 500+ hiring partners across the industry.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">⚡</div>
+        <h3>Learn at Your Own Pace</h3>
+        <p>No deadlines, no pressure. Learn when it works for you — on mobile, tablet, or desktop, anywhere in the world.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================== COURSE INCLUDES ========================== -->
+<section id="includes">
+  <div class="container">
+    <div class="section-label">What's inside</div>
+    <h2 class="section-title">This Course Includes</h2>
+    <p class="section-sub">Everything you need from day one to landing your first client or job opportunity.</p>
+
+    <div class="includes-grid">
+      <div class="include-item">
+        <div class="icon">🎬</div>
+        <div>
+          <p>8+ Hours of HD Video Lessons</p>
+          <p>Expertly edited, easy to follow, and re-watchable forever</p>
+        </div>
+      </div>
+      <div class="include-item">
+        <div class="icon">🛠️</div>
+        <div>
+          <p>12 Hands-On Projects & Assignments</p>
+          <p>Build real things you can add to your portfolio immediately</p>
+        </div>
+      </div>
+      <div class="include-item">
+        <div class="icon">📥</div>
+        <div>
+          <p>Downloadable Templates & Cheat Sheets</p>
+          <p>Time-saving resources you'll use for years after the course</p>
+        </div>
+      </div>
+      <div class="include-item">
+        <div class="icon">📡</div>
+        <div>
+          <p>Weekly Live Q&A Sessions (Recorded)</p>
+          <p>Get your questions answered by instructors every week</p>
+        </div>
+      </div>
+      <div class="include-item">
+        <div class="icon">🏘️</div>
+        <div>
+          <p>1-Year Access to Student Community</p>
+          <p>Connect, collaborate, and grow alongside your peers</p>
+        </div>
+      </div>
+      <div class="include-item">
+        <div class="icon">✍️</div>
+        <div>
+          <p>Direct Instructor Feedback on Projects</p>
+          <p>Get personalized critiques that actually help you improve</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================== RESULTS ========================== -->
+<section class="testimonials-section" id="results">
+  <div class="container">
+    <div class="section-label" style="color: #A5B4FC;">Student stories</div>
+    <h2 class="section-title">Real Students. Real Results.</h2>
+    <p class="section-sub">Don't take our word for it — see what our graduates are saying.</p>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="num">94%</div>
+        <p>of students completed the course</p>
+      </div>
+      <div class="stat-item">
+        <div class="num">87%</div>
+        <p>reported career improvement within 3 months</p>
+      </div>
+      <div class="stat-item">
+        <div class="num">$18.4k</div>
+        <p>average salary increase after course</p>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"I went from complete beginner to landing my first freelance client in just 6 weeks! The projects in this course are what made the difference — I had real work to show, not just certificates."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background: #6366F1;">SK</div>
+          <div>
+            <p>Sarah K.</p>
+            <p>Graphic Designer · Freelancer</p>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"The best investment I've ever made in myself. Landed an $85k job after finishing the course. The career coaching module alone was worth 10x the price of the entire program."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background: #10B981;">MC</div>
+          <div>
+            <p>Michael Chen</p>
+            <p>Marketing Manager · TechCorp</p>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"I tried 3 other courses before this one and nothing clicked. SkillUp's approach is just different — practical, no fluff, and the community kept me accountable when I wanted to quit."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background: #F59E0B;">JR</div>
+          <div>
+            <p>James R.</p>
+            <p>UX Designer · Startup Founder</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================== CURRICULUM ========================== -->
+<section class="curriculum-section" id="curriculum">
+  <div class="container">
+    <div class="section-label">The path forward</div>
+    <h2 class="section-title">From Zero to Professional in 6 Modules</h2>
+    <p class="section-sub">A clear, structured path designed to take you from absolute beginner to job-ready in 30 days.</p>
+
+    <div class="modules-list">
+
+      <div class="module-row open" onclick="toggleModule(this)">
+        <div class="module-row-header">
+          <div class="module-num">01</div>
+          <h3>Foundations & Mindset</h3>
+          <span class="meta">7 lessons · 1.2h</span>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="module-row-body">
+          Build an unshakeable foundation. Learn the core principles, set up your tools, and adopt the professional mindset that separates successful students from those who give up. Includes: Setting goals that stick, building a daily learning habit, and your first mini-project.
+        </div>
+      </div>
+
+      <div class="module-row" onclick="toggleModule(this)">
+        <div class="module-row-header">
+          <div class="module-num">02</div>
+          <h3>Core Skills & Tools</h3>
+          <span class="meta">12 lessons · 1.8h</span>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="module-row-body">
+          Master the essential tools of the trade. Hands-on practice with the industry-standard software and workflows. By the end of this module you'll be producing work at a beginner-professional level with 3 complete projects under your belt.
+        </div>
+      </div>
+
+      <div class="module-row" onclick="toggleModule(this)">
+        <div class="module-row-header">
+          <div class="module-num">03</div>
+          <h3>Advanced Techniques</h3>
+          <span class="meta">10 lessons · 1.5h</span>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="module-row-body">
+          Go beyond the basics. Learn the techniques that experienced professionals use daily. Includes advanced workflows, efficiency hacks, and creative problem-solving frameworks. Your work will start standing out in any portfolio review.
+        </div>
+      </div>
+
+      <div class="module-row" onclick="toggleModule(this)">
+        <div class="module-row-header">
+          <div class="module-num">04</div>
+          <h3>Real-World Projects</h3>
+          <span class="meta">8 lessons · 1.4h</span>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="module-row-body">
+          Apply everything in realistic, client-style briefs. You'll work through 4 complex projects that mirror real paid work. Instructor feedback included on every project. These are the pieces you'll showcase to employers and clients.
+        </div>
+      </div>
+
+      <div class="module-row" onclick="toggleModule(this)">
+        <div class="module-row-header">
+          <div class="module-num">05</div>
+          <h3>Portfolio & Personal Branding</h3>
+          <span class="meta">6 lessons · 1.0h</span>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="module-row-body">
+          Build a portfolio site that converts and a personal brand that attracts opportunities. Learn exactly how to present your work, write compelling case studies, and craft a LinkedIn and online presence that gets noticed by decision-makers.
+        </div>
+      </div>
+
+      <div class="module-row" onclick="toggleModule(this)">
+        <div class="module-row-header">
+          <div class="module-num">06</div>
+          <h3>Getting Clients / Job Hunting</h3>
+          <span class="meta">9 lessons · 1.6h</span>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="module-row-body">
+          The module that actually gets you paid. Proven strategies for landing freelance clients, acing interviews, and negotiating your salary. Includes email templates, outreach scripts, and a 30-day action plan for your first opportunity.
+        </div>
+      </div>
+
+    </div>
+
+    <div class="curriculum-cta">
+      <a href="#pricing" class="btn-primary" style="display: inline-flex;">📋 See Full Curriculum → Enroll Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========================== PRICING ========================== -->
+<section class="pricing-section" id="pricing">
+  <div class="container">
+    <div class="section-label">Simple pricing</div>
+    <h2 class="section-title">Choose Your Best Path</h2>
+    <p class="section-sub">One-time payment. Lifetime value. No subscriptions, no surprises.</p>
+
+    <div class="pricing-grid">
+
+      <!-- BASIC -->
+      <div class="price-card">
+        <div class="price-label">Starter</div>
+        <h3>Video Only</h3>
+        <p class="price-desc">Great for self-starters who want core course content only.</p>
+        <div class="price-amount">$79</div>
+        <p class="original-price">Was $129</p>
+        <ul class="feature-list">
+          <li class="feature-item">8+ hours of video lessons</li>
+          <li class="feature-item">12 project assignments</li>
+          <li class="feature-item">Downloadable resources</li>
+          <li class="feature-item" style="opacity:0.4; text-decoration: line-through;">Community access</li>
+          <li class="feature-item" style="opacity:0.4; text-decoration: line-through;">Certificate of completion</li>
+          <li class="feature-item" style="opacity:0.4; text-decoration: line-through;">Instructor feedback</li>
+        </ul>
+        <a href="#" class="btn-price-secondary">Get Started</a>
+      </div>
+
+      <!-- FEATURED -->
+      <div class="price-card featured">
+        <div class="recommended-badge">⭐ Most Popular</div>
+        <div class="price-label">Full Access</div>
+        <h3>Complete Course</h3>
+        <p class="price-desc">Everything you need to go from zero to hired, fast.</p>
+        <div class="price-amount">$149</div>
+        <p class="original-price">Was $249</p>
+        <ul class="feature-list">
+          <li class="feature-item">8+ hours of video lessons</li>
+          <li class="feature-item">12 project assignments</li>
+          <li class="feature-item">Downloadable resources</li>
+          <li class="feature-item">Private community access</li>
+          <li class="feature-item">Certificate of completion</li>
+          <li class="feature-item">Direct instructor feedback</li>
+          <li class="feature-item">Weekly live Q&A sessions</li>
+          <li class="feature-item">Lifetime updates included</li>
+        </ul>
+        <a href="#" class="btn-price-primary">🎓 Enroll Now — $149</a>
+
+        <div class="bonus-box">
+          <p class="title">🎁 Limited-Time Bonuses (Ends Apr 20)</p>
+          <div class="bonus-item">3 Extra Premium Templates Pack ($97 value)</div>
+          <div class="bonus-item">1-on-1 Career Coaching Call ($150 value)</div>
+        </div>
+      </div>
+
+      <!-- PRO -->
+      <div class="price-card">
+        <div class="price-label">Pro</div>
+        <h3>Mentorship Track</h3>
+        <p class="price-desc">For serious learners who want accelerated, personalized support.</p>
+        <div class="price-amount">$349</div>
+        <p class="original-price">Was $599</p>
+        <ul class="feature-list">
+          <li class="feature-item">Everything in Full Access</li>
+          <li class="feature-item">3× private coaching calls</li>
+          <li class="feature-item">Priority instructor feedback</li>
+          <li class="feature-item">Job placement assistance</li>
+          <li class="feature-item">Resume & portfolio review</li>
+          <li class="feature-item">Interview prep sessions</li>
+        </ul>
+        <a href="#" class="btn-price-secondary">Apply for Mentorship</a>
+      </div>
+
+    </div>
+
+    <div class="guarantee-box">
+      <div class="icon">🛡️</div>
+      <div>
+        <p>30-Day "No Questions Asked" Money-Back Guarantee</p>
+        <p>Try the full course for 30 days. If you're not completely satisfied, email us and we'll refund every penny. Zero risk, zero hassle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================== FAQ ========================== -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="section-label">Got questions?</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-sub">Everything you need to know before you enroll.</p>
+
+    <div class="faq-list">
+
+      <div class="faq-item open" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          How long do I have access to the course?
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          Full Access and Mentorship Track students get lifetime access — which means forever. You'll also receive all future updates to the curriculum at no additional charge. Starter plan includes 2 years of access.
+        </div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          Is this suitable for complete beginners?
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          Absolutely. The course was specifically designed for people starting from scratch. Module 1 covers the fundamentals and assumes zero prior knowledge. That said, more experienced learners often fast-track through early modules and still find tremendous value in the advanced content.
+        </div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          Do I get a certificate when I finish?
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          Yes! Full Access and Mentorship Track students receive a verified digital certificate upon completion. The certificate is recognized by 500+ hiring partners and can be shared directly to LinkedIn, your portfolio site, or sent to employers.
+        </div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          What if I fall behind or can't keep up?
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          No problem at all. There are no deadlines and you can go at your own pace. The course is designed so you can pause, rewind, and revisit lessons as many times as you need. Our community is also there to support you if you get stuck.
+        </div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          What tools or software do I need?
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          All tools used in the course are either free or have a free tier that covers everything you need for the lessons. We'll walk you through setup in Module 1 and provide direct links and guidance. A computer (Mac or Windows) and a reliable internet connection are all you need to get started.
+        </div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          Can I get a refund if I'm not happy?
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          Yes — unconditionally. If you're not satisfied within the first 30 days, just email our support team and we'll issue a full refund, no questions asked. We're confident you'll love the course, but we never want you to feel stuck with something that isn't right for you.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========================== FINAL CTA ========================== -->
+<section class="final-cta" id="enroll">
+  <div class="container">
+    <h2>Ready to Transform Your Future?</h2>
+    <p>Join 12,450+ successful students today. Spots at this price are closing soon.</p>
+    <a href="#pricing" class="btn-primary">Yes, Enroll Now &amp; Get Instant Access →</a>
+    <p class="final-cta-trust">🛡️ 30-Day Money-Back Guarantee &nbsp;·&nbsp; ♾️ Lifetime Access &nbsp;·&nbsp; 🎓 Certificate Included</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 SkillUp Academy. All rights reserved. &nbsp;·&nbsp; <a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms</a> &nbsp;·&nbsp; <a href="#">Contact</a></p>
+</footer>
+
+<script>
+  // COUNTDOWN TIMER
+  function startCountdown() {
+    let total = 23 * 3600 + 47 * 60 + 12;
+    const el = document.getElementById('countdown');
+    setInterval(() => {
+      if (total <= 0) { el.textContent = '00:00:00'; return; }
+      total--;
+      const h = String(Math.floor(total / 3600)).padStart(2, '0');
+      const m = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+      const s = String(total % 60).padStart(2, '0');
+      el.textContent = `${h}:${m}:${s}`;
+    }, 1000);
+  }
+  startCountdown();
+
+  // MODULE ACCORDION
+  function toggleModule(row) {
+    row.classList.toggle('open');
+  }
+
+  // FAQ ACCORDION
+  function toggleFaq(item) {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // SMOOTH SCROLL for all anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // NAV ACTIVE HIGHLIGHT on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--primary)' : '';
+    });
+  });
+</script>
+</body>
+</html>
